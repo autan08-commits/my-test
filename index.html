@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แบบฟอร์มจดหมายสมัครงาน ม.3</title>
+    <style>
+        body { font-family: 'Tahoma', sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 600px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin: auto; }
+        h2 { color: #2c3e50; text-align: center; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #34495e; }
+        input, textarea, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; background-color: #27ae60; color: white; border: none; padding: 15px; margin-top: 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #219150; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📝 ข้อมูลสมัครงาน (นักเรียน ม.3)</h2>
+    <form id="jobForm">
+        <label>ชื่อ-นามสกุล:</label>
+        <input type="text" id="name" placeholder="เด็กชาย/เด็กหญิง/นาย/นางสาว..." required>
+
+        <label>ตำแหน่งที่ต้องการสมัคร (เช่น พนักงานพาร์ทไทม์):</label>
+        <input type="text" id="position" required>
+
+        <label>โรงเรียนปัจจุบัน:</label>
+        <input type="text" id="school" value="โรงเรียน..." required>
+
+        <label>ทักษะความสามารถ (เช่น ใช้คอมพิวเตอร์ได้, พูดภาษาอังกฤษได้):</label>
+        <textarea id="skills" rows="3"></textarea>
+
+        <label>เบอร์โทรศัพท์ติดต่อ:</label>
+        <input type="tel" id="phone" required>
+
+        <button type="button" onclick="submitForm()">สร้างข้อความจดหมาย</button>
+    </form>
+
+    <div id="result" style="margin-top: 20px; white-space: pre-wrap; background: #eeeeee; padding: 15px; display: none; border-left: 5px solid #27ae60;">
+    </div>
+</div>
+
+<script>
+    function submitForm() {
+        const name = document.getElementById('name').value;
+        const pos = document.getElementById('position').value;
+        const school = document.getElementById('school').value;
+        const skills = document.getElementById('skills').value;
+        const phone = document.getElementById('phone').value;
+
+        const letter = `
+เรียน ผู้จัดการ / ฝ่ายบุคคล
+
+       ข้าพเจ้า ${name} นักเรียนชั้นมัธยมศึกษาปีที่ 3 จาก${school} มีความประสงค์จะสมัครงานในตำแหน่ง ${pos} 
+
+       เนื่องจากข้าพเจ้ามีความตั้งใจที่จะใช้เวลาว่างให้เกิดประโยชน์และเรียนรู้ประสบการณ์การทำงานจริง โดยข้าพเจ้ามีทักษะด้าน ${skills} ซึ่งข้าพเจ้าเชื่อมั่นว่าจะสามารถช่วยสนับสนุนงานของท่านได้เป็นอย่างดี
+
+       ข้าพเจ้าหวังเป็นอย่างยิ่งว่าจะได้รับโอกาสในการสัมภาษณ์ ท่านสามารถติดต่อข้าพเจ้าได้ที่เบอร์โทรศัพท์ ${phone}
+
+ขอแสดงความนับถือ
+${name}`;
+
+        document.getElementById('result').innerText = letter;
+        document.getElementById('result').style.display = 'block';
+        alert('สร้างจดหมายสำเร็จ! เลื่อนลงไปดูด้านล่างได้เลย');
+    }
+</script>
+
+</body>
+</html>
